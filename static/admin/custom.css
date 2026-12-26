@@ -1,0 +1,165 @@
+:root {
+    --ebm-navy: #0A2235;
+    --ebm-orange: #B94B05;
+    --ebm-orange-hover: #A94204;
+    --ebm-ivory: #F3F1EB;
+    --ebm-sand: #E5E1D9;
+    --ebm-line: #D0CCC3;
+    --ebm-muted: #526373;
+}
+
+body,
+.content-wrapper {
+    background: var(--ebm-ivory);
+    color: var(--ebm-navy);
+}
+
+.main-header.navbar,
+.main-footer,
+.content-header {
+    background: var(--ebm-ivory);
+    color: var(--ebm-navy);
+    border-color: var(--ebm-line);
+}
+
+.main-sidebar {
+    background: var(--ebm-navy);
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 76px;
+    background: var(--ebm-navy);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.brand-link .brand-image {
+    float: none;
+    width: 54px;
+    height: 62px;
+    margin: 0 0.25rem 0 0.1rem;
+    border-radius: 4px;
+    object-fit: contain;
+    opacity: 1;
+    box-shadow: none;
+}
+
+.brand-link .brand-text {
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: normal;
+}
+
+.nav-sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.nav-sidebar .nav-link:hover,
+.nav-sidebar .nav-link.active {
+    background: var(--ebm-orange);
+    color: #fff;
+}
+
+.nav-sidebar .nav-treeview > .nav-item > .nav-link.active {
+    background: rgba(244, 123, 32, 0.2);
+    color: #fff;
+}
+
+.main-header .navbar-nav .nav-link,
+.content-header h1,
+.content-header .breadcrumb-item,
+.content-header .breadcrumb-item a {
+    color: var(--ebm-navy);
+}
+
+.card,
+.info-box,
+.small-box,
+.callout {
+    border: 1px solid var(--ebm-line);
+    background: #fff;
+    color: var(--ebm-navy);
+}
+
+.card-header,
+.card-footer {
+    background: var(--ebm-ivory);
+    border-color: var(--ebm-line);
+}
+
+.btn-primary,
+.page-item.active .page-link {
+    border-color: var(--ebm-orange);
+    background: var(--ebm-orange);
+    color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.page-item.active .page-link:hover {
+    border-color: var(--ebm-orange-hover);
+    background: var(--ebm-orange-hover);
+    color: #fff;
+}
+
+.btn-outline-primary {
+    border-color: var(--ebm-orange);
+    color: var(--ebm-orange-hover);
+}
+
+.btn-outline-primary:hover {
+    border-color: var(--ebm-orange);
+    background: var(--ebm-orange);
+    color: #fff;
+}
+
+.form-control:focus,
+.custom-select:focus {
+    border-color: var(--ebm-orange);
+    box-shadow: 0 0 0 0.2rem rgba(185, 75, 5, 0.2);
+}
+
+.table thead th,
+.table td,
+.table th {
+    border-color: var(--ebm-line);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background: var(--ebm-ivory);
+}
+
+.login-page {
+    background: var(--ebm-sand);
+}
+
+.login-logo {
+    margin-bottom: 1rem;
+}
+
+.login-logo img {
+    width: 136px;
+    height: 146px;
+    border-radius: 4px;
+    object-fit: contain;
+}
+
+.login-box .card {
+    border: 1px solid var(--ebm-line);
+}
+
+a:not(.nav-link):not(.page-link) {
+    color: var(--ebm-orange-hover);
+}
+
+a:not(.nav-link):not(.page-link):hover {
+    color: var(--ebm-navy);
+}
+
+:focus-visible {
+    outline-color: var(--ebm-orange);
+}

@@ -351,12 +351,12 @@ if not (DEBUG or _IS_TESTING) and not SITE_URL.startswith("https://"):
 # Customer-facing brand details used by transactional emails and generated
 # invoices. Keep these values configurable so a future project can reuse the
 # application without inheriting the current site's identity.
-BRAND_NAME = os.getenv("BRAND_NAME", "Easy Time Curtains & Blinds").strip()
-BRAND_SHORT_NAME = os.getenv("BRAND_SHORT_NAME", "Easy Time").strip()
+BRAND_NAME = os.getenv("BRAND_NAME", "Empire Building Material").strip()
+BRAND_SHORT_NAME = os.getenv("BRAND_SHORT_NAME", "EBM").strip()
 BRAND_SUPPORT_EMAIL = os.getenv("BRAND_SUPPORT_EMAIL", "easyhometex@gmail.com").strip()
 BRAND_PHONE = os.getenv("BRAND_PHONE", "+971 52 355 7002").strip()
 BRAND_COUNTRY = os.getenv("BRAND_COUNTRY", "United Arab Emirates").strip()
-BRAND_TAGLINE = os.getenv("BRAND_TAGLINE", "Made to measure, made for your home").strip()
+BRAND_TAGLINE = os.getenv("BRAND_TAGLINE", "Quality materials. Reliable supply.").strip()
 
 INVOICE_SELLER_NAME = os.getenv("INVOICE_SELLER_NAME", BRAND_NAME).strip()
 INVOICE_SELLER_ADDRESS = os.getenv("INVOICE_SELLER_ADDRESS", "").strip()
@@ -400,3 +400,39 @@ WHATSAPP_API_VERSION = os.getenv("WHATSAPP_API_VERSION", "v22.0")
 # Default primary key
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+# Django admin branding uses the same logo and palette as the storefront.
+JAZZMIN_SETTINGS = {
+    "site_title": "Empire Building Materials Admin",
+    "site_header": "Empire Building Material",
+    "site_brand": "Empire Building Material",
+    "site_logo": "admin/img/ebm-logo.png",
+    "login_logo": "admin/img/ebm-logo.png",
+    "site_icon": "admin/img/ebm-favicon.png",
+    "site_logo_classes": "img-fluid",
+    "welcome_sign": "Welcome to Empire Building Materials",
+    "copyright": "Empire Building Material",
+    "custom_css": "admin/custom.css",
+    "use_google_fonts_cdn": False,
+    "show_ui_builder": False,
+}
+
+JAZZMIN_UI_TWEAKS = {
+    "theme": "default",
+    "default_theme_mode": "light",
+    "accent": "accent-warning",
+    "navbar": "navbar-light",
+    "brand_colour": "navbar-dark",
+    "sidebar": "sidebar-dark-primary",
+    "sidebar_nav_flat_style": True,
+    "sidebar_nav_child_indent": True,
+    "button_classes": {
+        "primary": "btn-primary",
+        "secondary": "btn-secondary",
+        "info": "btn-info",
+        "warning": "btn-warning",
+        "danger": "btn-danger",
+        "success": "btn-success",
+    },
+}

@@ -310,10 +310,6 @@ class AdminProductVariantSerializer(serializers.ModelSerializer):
 
         price_type = attrs.get("price_type", getattr(self.instance, "price_type", "single"))
         price = attrs.get("price", getattr(self.instance, "price", None))
-        if price_type == "single" and price is None:
-            raise serializers.ValidationError(
-                {"price": "A single-price variant requires a price."}
-            )
         if price_type == "multiple" and price is not None:
             raise serializers.ValidationError(
                 {"price": "A multiple-price variant must store prices on its units."}
@@ -544,7 +540,7 @@ class AdminSubCategoryViewSet(AdminModelViewSet):
         class SubCategoryAdminSerializer(serializers.ModelSerializer):
             class Meta:
                 model = SubCategory
-                fields = "__all__"
+                fields = ("id", "category", "name", "is_active", "created_at")
                 read_only_fields = ("id", "created_at")
 
         return SubCategoryAdminSerializer
@@ -1168,6 +1164,7 @@ ADMIN_RESOURCES = (
 # Fields disabled in the dashboard while retaining their database data.
 SCHEMA_EXCLUDED_FIELDS = {
     "product-variants": {"regions"},
+    "subcategories": {"image"},
 }
 
 

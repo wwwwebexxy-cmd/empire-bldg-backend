@@ -443,10 +443,10 @@ def forgot_password(request):
             else:
                 try:
                     send_mail(
-                        subject="Reset your Easy Time password",
+                        subject="Reset your EBM password",
                         message=f"""Hello {user.first_name or 'there'},
 
-Use the link below to reset your Easy Time password. This link expires according to the server's password-reset policy and can only be used once.
+Use the link below to reset your EBM password. This link expires according to the server's password-reset policy and can only be used once.
 
 {reset_link}
 
@@ -456,7 +456,7 @@ If you did not request this, you can ignore this email.
                         recipient_list=[user.email],
                         html_message=f"""
 <p>Hello {greeting_name},</p>
-<p>Use the button below to reset your Easy Time password. This link expires according to the server's password-reset policy and can only be used once.</p>
+<p>Use the button below to reset your EBM password. This link expires according to the server's password-reset policy and can only be used once.</p>
 <p><a href="{escaped_reset_link}">Reset Password</a></p>
 <p>If you did not request this, you can ignore this email.</p>
 """,
@@ -695,7 +695,7 @@ def new_arrivals(request):
         created_at__gte=timezone.now() - timedelta(days=NEW_ARRIVALS_DAYS),
     ).order_by(
         "-created_at"
-    )[:8]
+    )[:10]
 
     serializer = ProductSerializer(
         products,
@@ -707,8 +707,8 @@ def new_arrivals(request):
     )
 
 
-HOMEPAGE_PRODUCT_LIMIT = 16
-TRENDING_PRODUCT_LIMIT = 30
+HOMEPAGE_PRODUCT_LIMIT = 10
+TRENDING_PRODUCT_LIMIT = 10
 TRENDING_LOOKBACK_DAYS = 30
 NEW_ARRIVALS_DAYS = 10
 
@@ -733,10 +733,6 @@ def _homepage_product_queryset(products=None):
     return (
         products
         .filter(is_active=True)
-        .filter(
-            Q(variants__price_type="single", variants__price__isnull=False)
-            | Q(variants__price_type="multiple", variants__sizes__price__isnull=False)
-        )
         .select_related("category", "subcategory", "brand", "offer")
         .prefetch_related(
             Prefetch("variants", queryset=variant_queryset),
@@ -791,9 +787,17 @@ def _trending_products():
     )
     sales = _successful_sales_subquery()
 
+    section_products = _homepage_product_queryset().filter(
+        homepage_section__startswith=Product.HOMEPAGE_SECTION_TRENDING
+    )
+    # Keep the discovery rail useful before the first dashboard placements are
+    # configured. Once any product is assigned to Trending Now, that selection
+    # becomes authoritative.
+    if not section_products.exists():
+        section_products = _homepage_product_queryset()
+
     return (
-        _homepage_product_queryset()
-        .filter(homepage_section__startswith=Product.HOMEPAGE_SECTION_TRENDING)
+        section_products
         .annotate(
             _recent_views=Coalesce(
                 Subquery(recent_views, output_field=IntegerField()),
@@ -919,11 +923,12 @@ def _recently_viewed_products(request):
 
 
 def _just_for_you_products():
-    return (
-        _homepage_product_queryset()
-        .filter(homepage_section__startswith=Product.HOMEPAGE_SECTION_JUST_FOR_YOU)
-        .order_by("-updated_at", "-id")[:HOMEPAGE_PRODUCT_LIMIT]
+    section_products = _homepage_product_queryset().filter(
+        homepage_section__startswith=Product.HOMEPAGE_SECTION_JUST_FOR_YOU
     )
+    if not section_products.exists():
+        section_products = _homepage_product_queryset()
+    return section_products.order_by("-updated_at", "-id")[:HOMEPAGE_PRODUCT_LIMIT]
 
 
 def _homepage_brands():

@@ -1,1 +1,2 @@
-# Easy Time Curtains & Blinds Backend
+# empire bldg
+.\.venv\Scripts\python.exe manage.py runserver 

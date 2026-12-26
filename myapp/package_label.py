@@ -20,9 +20,9 @@ from .sku import resolve_order_item_sku
 
 
 PAGE_WIDTH, BASE_PAGE_HEIGHT = landscape(A6)
-ORANGE = HexColor("#A64F1C")
+ORANGE = HexColor("#B94B05")
 INK = HexColor("#111111")
-PACKAGE_LOGO_PATH = Path(__file__).with_name("assets") / "easy-time-wordmark.png"
+PACKAGE_LOGO_PATH = Path(__file__).with_name("assets") / "ebm-logo.png"
 
 
 def _clean(value, fallback="—"):
@@ -171,12 +171,12 @@ def _draw_logo(pdf, x, y, width=72, height=62):
     pdf.rect(x + 27 * scale, y + 47 * scale, 25 * scale, 25 * scale, fill=1, stroke=0)
     pdf.rect(x + 15 * scale, y + 55 * scale, 17 * scale, 7 * scale, fill=1, stroke=0)
     pdf.rect(x + 15 * scale, y + 42 * scale, 17 * scale, 7 * scale, fill=1, stroke=0)
-    pdf.setFillColor(HexColor("#4f6973"))
+    pdf.setFillColor(HexColor("#0A2235"))
     pdf.setFont("Helvetica-Bold", 19 * scale)
-    pdf.drawString(x + 3 * scale, y + 22 * scale, "Easy Time")
+    pdf.drawString(x + 3 * scale, y + 22 * scale, "EBM")
     pdf.setFillColor(ORANGE)
     pdf.setFont("Helvetica", 6 * scale)
-    pdf.drawRightString(x + 73 * scale, y + 13 * scale, "Curtains & Blinds")
+    pdf.drawRightString(x + 73 * scale, y + 13 * scale, "Building Material")
 
 
 def _draw_barcode(pdf, value, x, y, width_limit, height, bar_width=0.8, human=True):
@@ -201,8 +201,8 @@ def _draw_barcode_box(pdf, value, x, y, width, height, barcode_height, human=Tru
     """Draw a barcode inside a bounded, aligned light container."""
 
     pdf.saveState()
-    pdf.setFillColor(HexColor("#fbfcfa"))
-    pdf.setStrokeColor(HexColor("#dfe7e3"))
+    pdf.setFillColor(HexColor("#F3F1EB"))
+    pdf.setStrokeColor(HexColor("#D0CCC3"))
     pdf.setLineWidth(0.5)
     pdf.roundRect(x, y, width, height, 3, fill=1, stroke=1)
     pdf.restoreState()
@@ -299,7 +299,7 @@ def render_package_label(order):
     logo_box_width = 66
     logo_box_height = 62
     pdf.setFillColor(white)
-    pdf.setStrokeColor(HexColor("#dfe7e3"))
+    pdf.setStrokeColor(HexColor("#D0CCC3"))
     pdf.setLineWidth(0.6)
     pdf.roundRect(
         logo_box_x,
@@ -328,7 +328,7 @@ def render_package_label(order):
     x = ship_to_column_right + 10
     y = _draw_section_header(pdf, "SHIP FROM", x, top - 17, 140)
     pdf.setFont("Helvetica", 8.5)
-    seller_name = str(getattr(settings, "INVOICE_SELLER_NAME", "Easy Time Curtains & Blinds") or "Easy Time Curtains & Blinds").strip()
+    seller_name = str(getattr(settings, "INVOICE_SELLER_NAME", "Empire Building Material") or "Empire Building Material").strip()
     seller_address = str(getattr(settings, "INVOICE_SELLER_ADDRESS", "") or "").strip()
     seller_city = str(getattr(settings, "INVOICE_SELLER_CITY", "") or "").strip()
     seller_country = str(getattr(settings, "INVOICE_SELLER_COUNTRY", "United Arab Emirates") or "United Arab Emirates").strip()
@@ -372,7 +372,7 @@ def render_package_label(order):
     offer_text = "SPECIAL OFFER" if discount > 0 else "STANDARD DELIVERY"
     if delivery_values:
         offer_text = f"{offer_text} · {_truncate(delivery_values[0], 18)}"
-    pdf.setFillColor(HexColor("#fff0d8"))
+    pdf.setFillColor(HexColor("#E5E1D9"))
     pdf.setStrokeColor(ORANGE)
     pdf.roundRect(x, y - 18, 205, 22, 4, fill=1, stroke=1)
     pdf.setFillColor(INK)
@@ -390,8 +390,8 @@ def render_package_label(order):
         has_grade = context["grade"] != "—"
         row_height = 54 if has_grade else 44
         row_bottom = y - (row_height - 5)
-        pdf.setFillColor(HexColor("#fbfcfa"))
-        pdf.setStrokeColor(HexColor("#dfe7e3"))
+        pdf.setFillColor(HexColor("#F3F1EB"))
+        pdf.setStrokeColor(HexColor("#D0CCC3"))
         pdf.setLineWidth(0.7)
         pdf.roundRect(x, row_bottom, item_row_width, row_height, 3, fill=1, stroke=1)
         pdf.setFillColor(INK)
@@ -429,7 +429,7 @@ def render_package_label(order):
         amount = f"AED {order.total_amount:,.2f}"
     else:
         amount = "PAID"
-    pdf.setFillColor(HexColor("#ffb34d"))
+    pdf.setFillColor(HexColor("#F47B20"))
     pdf.setStrokeColor(INK)
     pdf.roundRect(x + 145, lower_bottom + 10, 75, 27, 6, fill=1, stroke=1)
     pdf.setFillColor(INK)
