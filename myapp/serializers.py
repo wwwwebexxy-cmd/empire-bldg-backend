@@ -1177,13 +1177,38 @@ class AdminOrderSerializer(
 
 
 class HomeSubCategorySerializer(serializers.ModelSerializer):
+    image = serializers.SerializerMethodField()
+    product_count = serializers.SerializerMethodField()
+
     class Meta:
         model = SubCategory
         fields = [
             "id",
             "name",
             "image",
+            "product_count",
         ]
+
+    def get_product_count(self, obj):
+        return obj.product_set.filter(is_active=True).count()
+
+    def get_image(self, obj):
+        product = (
+            obj.product_set.filter(is_active=True)
+            .prefetch_related("variants__images")
+            .order_by("id")
+            .first()
+        )
+        if not product:
+            return None
+        for variant in product.variants.all():
+            images = list(variant.images.all())
+            image = next((item for item in images if item.is_primary), None)
+            image = image or (images[0] if images else None)
+            if image:
+                request = self.context.get("request")
+                return request.build_absolute_uri(image.image.url) if request else image.image.url
+        return None
 
 # new added catoegory serializers
 class HomeCategorySerializer(serializers.ModelSerializer):
